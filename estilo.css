@@ -1,0 +1,105 @@
+:root{
+  --esm:#0b5a3c; --esm2:#073826; --oro:#c99a2e; --oro2:#f1d27a; --crema:#fbf4e4; --tinta:#2a2a22;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#06271b;font-family:Montserrat,system-ui,sans-serif;color:var(--tinta);overflow:hidden}
+body{background:radial-gradient(ellipse at center,#0d4a32 0%,#041a12 80%)}
+.escenario{height:100%;display:flex;align-items:center;justify-content:center}
+.tarjeta{position:relative;height:min(100dvh,177.7vw);aspect-ratio:9/16;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.55);background:var(--crema);container-type:size}
+@media (max-width:600px){.tarjeta{height:100dvh;width:100vw;aspect-ratio:auto}}
+
+/* Barras de progreso tipo historias */
+.barras{position:absolute;top:1.4cqh;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:30}
+.barras span{flex:1;height:.45cqh;background:rgba(11,56,38,.25);border-radius:9px;overflow:hidden}
+.barras span i{display:block;height:100%;width:0;background:var(--oro)}
+.verde .barras span{background:rgba(255,255,255,.25)}
+
+/* Caras */
+.cara{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s;background-size:cover;background-position:center}
+.cara.activa{opacity:1;visibility:visible}
+.cara .fondo{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.08);transition:transform 18s linear}
+.cara.activa .fondo{transform:scale(1)}
+.cont{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9cqh 8cqw 9cqh}
+
+/* Entradas escalonadas */
+.ani{opacity:0;transform:translateY(2.5cqh)}
+.cara.activa .ani{animation:sube .9s cubic-bezier(.2,.7,.2,1) forwards}
+.cara.activa .ani.d1{animation-delay:.35s}.cara.activa .ani.d2{animation-delay:.7s}.cara.activa .ani.d3{animation-delay:1.05s}
+.cara.activa .ani.d4{animation-delay:1.4s}.cara.activa .ani.d5{animation-delay:1.75s}.cara.activa .ani.d6{animation-delay:2.1s}
+.cara.activa .zoom{animation:zoom 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes sube{to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-.8cqh) rotate(var(--r,0deg))}}
+@keyframes brillo{0%{background-position:-200% 0}100%{background-position:200% 0}}
+
+.ins{width:15cqw;filter:drop-shadow(0 .6cqh .8cqh rgba(0,0,0,.25))}
+.colegio{font-family:Cinzel,serif;font-weight:700;color:var(--esm2);font-size:2.3cqh;line-height:1.15;margin-top:1cqh;letter-spacing:.05em}
+.colegio small{display:block;font-size:1.7cqh;font-weight:500}
+.oro-txt{background:linear-gradient(100deg,#8a6215 0%,#e8c25a 25%,#fff1b8 40%,#c99a2e 55%,#8a6215 75%,#e8c25a 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+.script{font-family:"Great Vibes",cursive;font-size:8.2cqh;line-height:.95;color:var(--esm)}
+.titulo-p{position:relative;margin-top:1.4cqh}
+.titulo-p .t1{font-family:"Great Vibes",cursive;font-size:7cqh;color:var(--esm);display:block;line-height:1}
+.titulo-p .t2{font-family:Cinzel,serif;font-weight:900;font-size:6.2cqh;display:block;line-height:1.05;letter-spacing:.04em}
+.birrete{position:absolute;width:15cqw;right:-6cqw;top:-3cqh;--r:14deg;transform:rotate(14deg);animation:flota 4s ease-in-out infinite}
+.frase{font-family:"Playfair Display",serif;font-style:italic;font-size:2.1cqh;color:#3d3a2e;max-width:74cqw;margin-top:1.4cqh;line-height:1.35}
+.foto{position:relative;margin-top:2.2cqh;width:84cqw;border-radius:2cqh;padding:.7cqh;background:linear-gradient(135deg,#8a6215,#f1d27a 30%,#b8862a 55%,#f6e09a 75%,#8a6215);box-shadow:0 1.2cqh 2.5cqh rgba(0,0,0,.28)}
+.foto img{display:block;width:100%;border-radius:1.5cqh;object-fit:cover}
+.foto .pie{position:absolute;left:50%;bottom:-1.6cqh;transform:translateX(-50%);background:var(--esm);color:#fff;font-family:Cinzel,serif;font-size:1.45cqh;letter-spacing:.12em;padding:.6cqh 3cqw;border-radius:99px;border:.25cqh solid var(--oro2);white-space:nowrap}
+.vacia{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;border-radius:1.5cqh;background:repeating-linear-gradient(45deg,#f6ecd4,#f6ecd4 1.2cqh,#efe2c2 1.2cqh,#efe2c2 2.4cqh);color:#8a6a2a;font-family:"Playfair Display",serif;font-style:italic;font-size:2cqh}
+
+/* Caras de salón */
+.promo-et{font-family:Cinzel,serif;letter-spacing:.35em;font-size:2cqh;color:var(--esm);margin-top:1.6cqh}
+.promo-wrap{position:relative;width:100%;display:flex;justify-content:center;align-items:center;height:15cqh;margin-top:.5cqh}
+.promo-wrap .laurel{position:absolute;height:15cqh;opacity:.95}
+.promo-nombre{position:relative;font-family:Cinzel,serif;font-weight:900;font-size:8.4cqh;line-height:1;letter-spacing:.02em;filter:drop-shadow(0 .3cqh .2cqh rgba(80,55,10,.35))}
+.promo-nombre.largo{font-size:6.8cqh}
+.cinta{position:relative;margin-top:-.6cqh;width:62cqw;height:6.6cqh;display:flex;align-items:center;justify-content:center;background:url(decor/cinta.png) center/100% 100% no-repeat}
+.cinta span{font-family:Cinzel,serif;font-weight:700;color:#fff;font-size:2.7cqh;letter-spacing:.1em;text-shadow:0 .2cqh .3cqh rgba(0,0,0,.35);margin-top:-.4cqh}
+.lema{font-family:Cinzel,serif;font-weight:700;font-size:1.6cqh;color:var(--esm2);margin-top:1.2cqh;letter-spacing:.08em}
+.salon .foto{margin-top:2.4cqh}
+.pergamino{position:absolute;width:20cqw;left:2cqw;bottom:6cqh;--r:-18deg;transform:rotate(-18deg);animation:flota 5s ease-in-out infinite}
+
+/* Cara final verde */
+.final .cont{color:#fff;padding:7cqh 8cqw 11cqh}
+.final .ins{width:13cqw}
+.final .intro{font-family:"Playfair Display",serif;font-size:2.15cqh;line-height:1.4;max-width:76cqw;margin-top:1.6cqh;color:#f6ecd4}
+.final .evento{font-family:"Great Vibes",cursive;font-size:7.6cqh;line-height:1;margin-top:1.2cqh}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqh 3cqw;width:84cqw;margin-top:2.2cqh}
+.dato{background:rgba(255,255,255,.07);border:.2cqh solid rgba(241,210,122,.6);border-radius:1.6cqh;padding:1.3cqh 2.5cqw;backdrop-filter:blur(2px)}
+.dato.ancho{grid-column:1/-1}
+.dato b{display:block;font-family:Cinzel,serif;color:var(--oro2);font-size:1.55cqh;letter-spacing:.18em;margin-bottom:.4cqh}
+.dato span{font-size:2.15cqh;font-weight:600;line-height:1.25}
+.uniforme{margin-top:2cqh;background:linear-gradient(90deg,#c99a2e,#f1d27a,#c99a2e);color:var(--esm2);font-weight:700;font-size:1.9cqh;padding:1cqh 5cqw;border-radius:99px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:1cqh 2cqw;margin-top:2cqh;max-width:84cqw}
+.chips span{font-family:Cinzel,serif;font-weight:700;font-size:1.65cqh;letter-spacing:.08em;color:var(--oro2);border:.18cqh solid rgba(241,210,122,.55);border-radius:99px;padding:.5cqh 3cqw}
+.final .cierre{font-family:"Playfair Display",serif;font-style:italic;font-size:2.2cqh;color:#fff1c4;margin-top:2.2cqh;max-width:78cqw}
+.final .birrete2{position:absolute;width:17cqw;right:5cqw;top:6cqh;--r:12deg;transform:rotate(12deg);animation:flota 4s ease-in-out infinite}
+
+/* Navegación y sonido */
+.zona{position:absolute;top:10%;bottom:10%;z-index:20;cursor:pointer}
+.zona.izq{left:0;width:30%}.zona.der{right:0;width:70%}
+.sonido{position:absolute;z-index:31;top:3cqh;right:3cqw;width:5.5cqh;height:5.5cqh;border-radius:50%;border:.2cqh solid var(--oro);background:rgba(255,255,255,.75);color:var(--esm);font-size:2.6cqh;cursor:pointer}
+.sonido.mudo{opacity:.55;text-decoration:line-through}
+
+/* Portal inicial */
+.portal{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8cqw;
+  background:radial-gradient(ellipse at 50% 35%,#13704b 0%,#073826 70%);color:#fff;transition:opacity .9s ease,transform .9s ease}
+.portal.fuera{opacity:0;transform:scale(1.08);pointer-events:none}
+.portal-ins{width:30cqw;filter:drop-shadow(0 1cqh 2cqh rgba(0,0,0,.45));animation:flota 4s ease-in-out infinite}
+.portal-sub{font-family:Cinzel,serif;color:var(--oro2);font-size:2cqh;margin-top:2cqh;letter-spacing:.06em}
+.portal-tit{font-family:"Great Vibes",cursive;font-weight:400;font-size:7.5cqh;margin-top:1.5cqh;color:#fff1c4}
+.portal-btn{margin-top:3.5cqh;font-family:Cinzel,serif;font-weight:700;font-size:2.3cqh;letter-spacing:.12em;color:var(--esm2);padding:1.6cqh 8cqw;border:none;border-radius:99px;cursor:pointer;
+  background:linear-gradient(100deg,#b8862a,#f6e09a 40%,#c99a2e 60%,#f1d27a);box-shadow:0 0 0 .4cqh rgba(241,210,122,.3),0 1cqh 3cqh rgba(0,0,0,.4);animation:pulso 2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 1.4cqh rgba(241,210,122,0),0 1cqh 3cqh rgba(0,0,0,.4)}}
+.portal-nota{margin-top:2cqh;font-size:1.6cqh;opacity:.75}
+
+.yt{position:fixed;width:1px;height:1px;left:-10px;top:-10px;opacity:0;pointer-events:none}
+#confeti{position:fixed;inset:0;pointer-events:none;z-index:50}
+
+.portada .foto{width:88cqw;margin-top:2.6cqh}
+.promo-wrap .laurel{height:16cqh;transform:translateY(1cqh);opacity:.9}
+.final .cierre{margin-top:1.6cqh;font-size:2cqh}
+.final .chips{margin-top:1.6cqh}
+
+.salon .foto img{max-height:31cqh}
+.portada .foto img{max-height:26cqh}

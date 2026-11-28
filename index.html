@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Despedida a Quinto · I.E. N.° 159 «Glorioso 10 de Octubre»</title>
+<meta name="description" content="Te invitamos a la ceremonia de Despedida a Quinto. Miércoles 02 de diciembre, 10:30 a. m.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Despedida a Quinto · I.E. N.° 159">
+<meta property="og:description" content="Miércoles 02 de diciembre · 10:30 a. m. · Loza Deportiva de la I.E. ¡Toca para abrir tu invitación!">
+<meta property="og:image" content="og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b3d2a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="escenario">
+  <div class="tarjeta" id="tarjeta">
+    <div class="barras" id="barras"></div>
+    <div id="caras"></div>
+    <div class="zona izq" id="zonaIzq" aria-label="Anterior"></div>
+    <div class="zona der" id="zonaDer" aria-label="Siguiente"></div>
+    <button class="sonido" id="btnSonido" aria-label="Silenciar">♪</button>
+
+    <div class="portal" id="portal">
+      <img class="portal-ins" id="portalIns" alt="Insignia">
+      <p class="portal-sub" id="portalCol"></p>
+      <h1 class="portal-tit">Tienes una invitación</h1>
+      <button class="portal-btn" id="btnAbrir">Abrir invitación</button>
+      <p class="portal-nota">Sube el volumen 🎵</p>
+    </div>
+  </div>
+</div>
+<div id="yt" class="yt"></div>
+<canvas id="confeti"></canvas>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
