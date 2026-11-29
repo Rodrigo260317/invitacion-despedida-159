@@ -155,6 +155,34 @@
     })(0);
   })();
 
+  // ===== Fuegos artificiales dorados: arriba y sobre los globos =====
+  (function fuegos() {
+    const c = document.getElementById('escarcha'), x = c.getContext('2d');
+    const chispas = [];
+    const R = (a, b) => a + Math.random() * (b - a);
+    const cols = ['255,226,150', '255,244,210', '246,200,100', '255,255,255', '230,236,245'];
+    function estallido() {
+      const r = c.getBoundingClientRect(), W = r.width, H = r.height;
+      const zona = Math.random();
+      const px = zona < .5 ? R(.12, .88) * W : (zona < .75 ? R(.04, .3) : R(.7, .96)) * W;
+      const py = zona < .5 ? R(.04, .14) * H : R(.70, .86) * H;
+      const n = 56, col = cols[Math.random() * cols.length | 0], v = R(1.4, 2.4);
+      for (let k = 0; k < n; k++) { const ang = k / n * 6.283 + R(-.05, .05), sp = v * R(.75, 1.05);
+        chispas.push({ x: px, y: py, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, vida: 1, dec: R(.008, .013), col, px, py }); }
+    }
+    setInterval(estallido, 900); estallido();
+    const pintar = () => {
+      for (let k = chispas.length - 1; k >= 0; k--) { const s = chispas[k];
+        s.px = s.x; s.py = s.y; s.x += s.vx; s.y += s.vy; s.vy += .018; s.vx *= .985; s.vy *= .985; s.vida -= s.dec;
+        if (s.vida <= 0) { chispas.splice(k, 1); continue; }
+        const a = s.vida * (.6 + .4 * Math.random());
+        x.strokeStyle = `rgba(${s.col},${a})`; x.lineWidth = 1.6; x.beginPath(); x.moveTo(s.px - s.vx * 3, s.py - s.vy * 3); x.lineTo(s.x, s.y); x.stroke();
+        x.fillStyle = `rgba(${s.col},${a})`; x.beginPath(); x.arc(s.x, s.y, 1.3, 0, 6.28); x.fill(); }
+      requestAnimationFrame(pintar);
+    };
+    requestAnimationFrame(pintar);
+  })();
+
   const q = new URLSearchParams(location.search).get('cara');
   if (q) { $('#portal').classList.add('fuera'); mostrar(+q - 1); pausa = true; raf = requestAnimationFrame(bucle); }
 })();
