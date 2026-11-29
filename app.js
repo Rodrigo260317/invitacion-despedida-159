@@ -124,6 +124,37 @@
     })();
   }
 
+
+  // ===== Escarcha dorada permanente: destellos que titilan, brillo que cae y bokeh =====
+  (function escarcha() {
+    const c = document.getElementById('escarcha'), x = c.getContext('2d');
+    let W = 0, H = 0, dpr = Math.min(2, devicePixelRatio || 1);
+    const ajustar = () => { const r = c.getBoundingClientRect(); W = r.width; H = r.height; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    ajustar(); addEventListener('resize', ajustar);
+    const R = (a, b) => a + Math.random() * (b - a);
+    const oro = ['255,226,150', '255,240,200', '246,220,138', '255,255,255'];
+    const estrellas = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), s: R(.6, 2.2), f: R(.6, 2.2), p: R(0, 6.28), c: oro[Math.random() * 4 | 0] }));
+    const polvo = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), s: R(.6, 1.8), v: R(.0006, .0018), d: R(-.0004, .0004), p: R(0, 6.28), c: oro[Math.random() * 4 | 0] }));
+    const bokeh = Array.from({ length: 12 }, () => ({ x: Math.random(), y: Math.random(), r: R(18, 55), v: R(.00015, .0004), a: R(.05, .14), p: R(0, 6.28) }));
+    function cruz(px, py, r, a, col) {
+      const g = x.createRadialGradient(px, py, 0, px, py, r * 3);
+      g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`);
+      x.fillStyle = g; x.beginPath(); x.arc(px, py, r * 3, 0, 6.28); x.fill();
+      x.strokeStyle = `rgba(${col},${a})`; x.lineWidth = Math.max(.6, r * .35);
+      x.beginPath(); x.moveTo(px - r * 4, py); x.lineTo(px + r * 4, py); x.moveTo(px, py - r * 4); x.lineTo(px, py + r * 4); x.stroke();
+    }
+    (function cuadro(t) {
+      t /= 1000; x.clearRect(0, 0, W, H);
+      bokeh.forEach((b) => { b.y -= b.v; if (b.y < -.1) b.y = 1.1; const px = b.x * W + Math.sin(t * .3 + b.p) * 12, py = b.y * H;
+        const g = x.createRadialGradient(px, py, 0, px, py, b.r); g.addColorStop(0, `rgba(255,220,140,${b.a})`); g.addColorStop(1, 'rgba(255,220,140,0)');
+        x.fillStyle = g; x.beginPath(); x.arc(px, py, b.r, 0, 6.28); x.fill(); });
+      polvo.forEach((q) => { q.y += q.v; q.x += q.d; if (q.y > 1.02) { q.y = -.02; q.x = Math.random(); }
+        const a = .35 + .45 * Math.abs(Math.sin(t * 3 + q.p)); x.fillStyle = `rgba(${q.c},${a})`; x.beginPath(); x.arc(q.x * W, q.y * H, q.s, 0, 6.28); x.fill(); });
+      estrellas.forEach((e) => { const a = Math.pow(Math.max(0, Math.sin(t * e.f + e.p)), 6); if (a > .02) cruz(e.x * W, e.y * H, e.s, a, e.c); });
+      requestAnimationFrame(cuadro);
+    })(0);
+  })();
+
   const q = new URLSearchParams(location.search).get('cara');
   if (q) { $('#portal').classList.add('fuera'); mostrar(+q - 1); pausa = true; raf = requestAnimationFrame(bucle); }
 })();
