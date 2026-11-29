@@ -1,80 +1,81 @@
 (function () {
   const D = window.INVITACION;
   const $ = (s) => document.querySelector(s);
-  const caras = [];
-  const dur = (D.musica.fin - D.musica.inicio) / 7; // tiempo por cara, al ritmo de la canción
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const F1 = 'decor/fondo-azul-1.jpg', F2 = 'decor/fondo-azul-2.jpg';
+  const globos = `<img class="globos izq ani d4" src="decor/globos.png" alt=""><img class="globos der ani d5" src="decor/globos.png" alt="">`;
+  const birretes = `<img class="birrete ani d3" src="decor/birrete.png" alt="" style="left:6cqw;top:6cqh;--r:-16deg"><img class="birrete ani d4" src="decor/birrete.png" alt="" style="right:6cqw;top:8cqh;--r:14deg;width:14cqw">`;
+  const cara = (cls, fondo, extra, cuerpo) => `<section class="cara ${cls}"><div class="fondo" style="background-image:url(${fondo})"></div>${extra}<div class="cont">${cuerpo}</div></section>`;
+  const caras = [];
 
-  function foto(src, alt, pie) {
-    const dentro = src ? `<img src="${esc(src)}" alt="${esc(alt)}">` : `<div class="vacia">Foto próximamente</div>`;
-    return `<div class="foto ani zoom d3">${dentro}${pie ? `<span class="pie">${esc(pie)}</span>` : ''}</div>`;
-  }
+  // 1 · Portada
+  caras.push(cara('portada', F2, globos, `
+    <img class="ins ani zoom" src="${esc(D.insignia)}" alt="Insignia">
+    <p class="col ani d1">${esc(D.colegio)}</p>
+    <h1 class="l1 script oro ani zoom d2">${esc(D.portada.linea1)}</h1>
+    <p class="l2 cinzel oro ani d3">${esc(D.portada.linea2)}</p>
+    <p class="l3 cinzel oro ani zoom d3">${esc(D.portada.anio)}</p>`));
 
-  // Cara 1 · Portada
-  caras.push(`<section class="cara portada">
-    <div class="fondo" style="background-image:url(decor/fondo-crema.jpg)"></div>
-    <div class="cont">
-      <img class="ins ani" src="${esc(D.insignia)}" alt="Insignia">
-      <p class="colegio ani d1">${esc(D.colegio)}<small>${esc(D.colegioNombre)}</small></p>
-      <h1 class="titulo-p ani zoom d2"><span class="t1">${esc(D.portada.titulo1)}</span><span class="t2 oro-txt">${esc(D.portada.titulo2)}</span>
-        <img class="birrete" src="decor/birrete.png" alt=""></h1>
-      <p class="frase ani d3">${esc(D.portada.frase)}</p>
-      ${foto(D.portada.foto, 'Profesores de la I.E.', D.portada.pieFoto).replace('d3', 'd4')}
-    </div></section>`);
+  // 2 · Apertura
+  const A = D.apertura;
+  caras.push(cara('apertura', F1, birretes, `
+    <p class="quien cinzel oro ani">${esc(A.quien)}</p>
+    <p class="anio cinzel oro ani zoom d1">${esc(A.anio)}</p>
+    <p class="txt ani d2">${esc(A.texto)}</p>
+    <p class="ev script oro ani zoom d3">${esc(A.evento)}</p>`));
 
-  // Caras 2-6 · Salones
-  D.salones.forEach((s) => {
-    const largo = s.promocion.length > 6 ? ' largo' : '';
-    caras.push(`<section class="cara salon">
-      <div class="fondo" style="background-image:url(decor/fondo-crema.jpg)"></div>
-      <div class="cont">
-        <img class="ins ani" src="${esc(D.insignia)}" alt="Insignia">
-        <p class="colegio ani d1">${esc(D.colegio)}<small>${esc(D.colegioNombre)}</small></p>
-        <p class="promo-et ani d1">PROMOCIÓN</p>
-        <div class="promo-wrap ani zoom d2"><img class="laurel" src="decor/laurel.png" alt=""><span class="promo-nombre oro-txt${largo}">${esc(s.promocion)}</span></div>
-        <div class="cinta ani d3"><span>${esc(s.salon)}</span></div>
-        <p class="lema ani d3">${esc(D.lemaSalon)}</p>
-        ${foto(s.foto, 'Estudiantes de ' + s.salon, '').replace('d3', 'd4')}
-      </div>
-      <img class="pergamino ani d5" src="decor/pergamino.png" alt=""></section>`);
+  // 3 · Dedicatoria
+  const De = D.dedicatoria;
+  caras.push(cara('dedicatoria', F2, globos, `
+    <h2 class="tit script oro ani zoom">${esc(De.titulo)}</h2>
+    <div class="linea ani d1"></div>
+    ${De.texto.map((t, k) => `<p class="v ani d${k + 2}">${esc(t)}</p>`).join('')}
+    <p class="anio cinzel oro ani zoom d4">${esc(De.anio)}</p>`));
+
+  // 4-8 · Promociones
+  D.promociones.forEach((p) => {
+    caras.push(cara('promo', F1, '', `
+      <p class="et ani">PROMOCIÓN</p>
+      <h2 class="nom cinzel oro ani zoom d1${p.nombre.length > 6 ? ' largo' : ''}">${esc(p.nombre)}</h2>
+      <div class="marco ani zoom d2"><img src="${esc(p.foto)}" alt="Promoción ${esc(p.nombre)}"></div>
+      <p class="salon ani d3">${esc(p.salon)}</p>
+      <p class="lema ani d3">«${esc(p.lema)}»</p>
+      <p class="anio cinzel oro ani zoom d4">${esc(D.anioPromo)}</p>`));
   });
 
-  // Cara 7 · Invitación
-  const I = D.invitacion;
-  caras.push(`<section class="cara final verde">
-    <div class="fondo" style="background-image:url(decor/fondo-verde.jpg)"></div>
-    <img class="birrete2 ani d2" src="decor/birrete.png" alt="">
-    <div class="cont">
-      <img class="ins ani" src="${esc(D.insignia)}" alt="Insignia">
-      <p class="intro ani d1">${esc(I.intro)}</p>
-      <h2 class="evento oro-txt ani zoom d2">${esc(I.evento)}</h2>
-      <div class="datos">
-        <div class="dato ani d3"><b>FECHA</b><span>${esc(I.fecha)}</span></div>
-        <div class="dato ani d3"><b>HORA</b><span>${esc(I.hora)}</span></div>
-        <div class="dato ancho ani d4"><b>LUGAR</b><span>${esc(I.lugar)}</span></div>
-      </div>
-      <p class="uniforme ani d5">${esc(I.nota)}</p>
-      <div class="chips ani d5">${D.salones.map((s) => `<span>${esc(s.promocion)}</span>`).join('')}</div>
-      <p class="cierre ani d6">${esc(I.cierre)}</p>
-    </div></section>`);
+  // 9 · Evento
+  const E = D.evento;
+  caras.push(cara('evento', F2, globos, `
+    <h2 class="t1 script oro ani zoom">${esc(E.titulo1)}</h2>
+    <p class="t2 script oro ani zoom d1">${esc(E.titulo2)}</p>
+    <div class="fila ani d2"><span class="ico">📅</span><span class="dia oro">${esc(E.fecha)}</span></div>
+    <div class="fila ani d3"><span class="ico">🕥</span><span class="val">${esc(E.hora)}</span></div>
+    <div class="fila ani d4"><span class="ico">📍</span><span class="lug">${esc(E.lugar)}</span></div>
+    <p class="uni ani d5">${esc(E.nota)}</p>
+    <p class="esp script oro ani zoom d6">${esc(E.cierre)}</p>`));
+
+  // 10 · Final
+  const Fi = D.final;
+  caras.push(cara('final', F1, birretes, `
+    ${Fi.texto.map((t, k) => `<p class="f${k < 2 ? ' b' : ''} ani d${k}">${esc(t)}</p>`).join('')}
+    <p class="firma script oro ani zoom d4">${esc(Fi.firma)}</p>`));
 
   $('#caras').innerHTML = caras.join('');
   $('#barras').innerHTML = caras.map(() => '<span><i></i></span>').join('');
   $('#portalIns').src = D.insignia;
-  $('#portalCol').textContent = `${D.colegio} ${D.colegioNombre}`;
+  $('#portalCol').textContent = D.colegio;
 
   const els = [...document.querySelectorAll('.cara')];
   const barras = [...document.querySelectorAll('.barras i')];
-  const tarjeta = $('#tarjeta');
+  const dur = (D.musica.fin - D.musica.inicio) / els.length;
   let i = 0, t0 = 0, raf = 0, pausa = false;
 
   function mostrar(n) {
     i = Math.max(0, Math.min(els.length - 1, n));
     els.forEach((e, k) => e.classList.toggle('activa', k === i));
     barras.forEach((b, k) => (b.style.width = k < i ? '100%' : '0'));
-    tarjeta.classList.toggle('verde', i === els.length - 1);
     t0 = performance.now();
-    if (i === els.length - 1) confeti();
+    if (i === 0 || i === els.length - 2) confeti();
   }
   function bucle(now) {
     if (!pausa) {
@@ -86,22 +87,17 @@
   }
   $('#zonaDer').onclick = () => mostrar(i + 1);
   $('#zonaIzq').onclick = () => mostrar(i - 1);
-  let x0 = null;
+  const tarjeta = $('#tarjeta'); let x0 = null;
   tarjeta.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
-  tarjeta.addEventListener('touchend', (e) => {
-    if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) mostrar(i + (dx < 0 ? 1 : -1)); x0 = null;
-  });
+  tarjeta.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mostrar(i + (dx < 0 ? 1 : -1)); x0 = null; });
   document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') mostrar(i + 1); if (e.key === 'ArrowLeft') mostrar(i - 1); });
 
   // Música por YouTube (no se descarga la canción)
   let yt = null, ytListo = false;
   window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player('yt', {
-      videoId: D.musica.youtubeId,
+    yt = new YT.Player('yt', { videoId: D.musica.youtubeId,
       playerVars: { start: D.musica.inicio, end: D.musica.fin, autoplay: 0, controls: 0, playsinline: 1 },
-      events: { onReady: () => (ytListo = true) }
-    });
+      events: { onReady: () => (ytListo = true) } });
   };
   const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
 
@@ -111,16 +107,13 @@
     mostrar(0); cancelAnimationFrame(raf); raf = requestAnimationFrame(bucle);
   };
   $('#btnSonido').onclick = (e) => {
-    if (!ytListo) return;
-    const b = e.currentTarget;
+    if (!ytListo) return; const b = e.currentTarget;
     if (yt.isMuted()) { yt.unMute(); b.classList.remove('mudo'); } else { yt.mute(); b.classList.add('mudo'); }
   };
 
-  // Confeti dorado al llegar a la invitación
   function confeti() {
-    const c = $('#confeti'), x = c.getContext('2d');
-    c.width = innerWidth; c.height = innerHeight;
-    const col = ['#f1d27a', '#c99a2e', '#fff1b8', '#0f7a52'];
+    const c = $('#confeti'), x = c.getContext('2d'); c.width = innerWidth; c.height = innerHeight;
+    const col = ['#f6dc8a', '#d4a63a', '#fff3c0', '#dfe6f2'];
     const P = Array.from({ length: 140 }, () => ({ x: Math.random() * c.width, y: -Math.random() * c.height, w: 4 + Math.random() * 6, h: 6 + Math.random() * 8,
       v: 1.5 + Math.random() * 2.5, r: Math.random() * 6, vr: (Math.random() - .5) * .2, c: col[Math.random() * 4 | 0] }));
     let t = 0;
@@ -131,7 +124,6 @@
     })();
   }
 
-  // Vista previa sin portal: index.html?cara=3 abre directamente una cara (útil para revisar)
   const q = new URLSearchParams(location.search).get('cara');
   if (q) { $('#portal').classList.add('fuera'); mostrar(+q - 1); pausa = true; raf = requestAnimationFrame(bucle); }
 })();
